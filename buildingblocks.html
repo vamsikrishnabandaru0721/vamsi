@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelUs - Guide Profile with Chat & Call</title>
+<style>
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    background-color: #f4f4f4;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  label {
+    display: block;
+    margin-bottom: 6px;
+    color: #555;
+  }
+  input[type="text"], input[type="password"], input[type="date"], input[type="tel"], textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-bottom: 15px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    box-sizing: border-box;
+    font-size: 16px;
+    resize: vertical;
+  }
+  button {
+    padding: 10px 15px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 4px;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-sizing: border-box;
+    font-size: 16px;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+
+  #loginPage {
+    background-color: white;
+    padding: 20px 30px;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    width: 300px;
+  }
+  #loginPage h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #333;
+  }
+  .error {
+    color: red;
+    margin-bottom: 10px;
+    display: none;
+  }
+
+  #travelPage {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    max-width: 450px;
+    background-color: #f9f9f9;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .logo {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+  }
+  .logo-container {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+  }
+  .site-name {
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff;
+  }
+  main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+  }
+  form {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+
+  #guidesPage {
+    display: none;
+    flex-direction: column;
+    height: 100vh;
+    width: 100%;
+    max-width: 450px;
+    background-color: #f9f9f9;
+    padding: 20px;
+    box-sizing: border-box;
+  }
+  #guidesPage header {
+    background-color: white;
+    padding: 15px 20px;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    text-align: center;
+    margin-bottom: 20px;
+    border-radius: 8px;
+  }
+  #guidesPage header h2 {
+    margin: 0;
+    color: #007bff;
+  }
+  .guide-list {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    padding: 20px;
+  }
+  .guide-item {
+    padding: 15px 10px;
+    border-bottom: 1px solid #ddd;
+    font-size: 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: relative;
+    cursor: pointer;
+  }
+  .guide-item:last-child {
+    border-bottom: none;
+  }
+  .guide-name {
+    font-weight: 600;
+    position: relative;
+  }
+  .guide-rating {
+    background-color: #007bff;
+    color: white;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: bold;
+    font-size: 14px;
+  }
+  .tooltip {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    margin-top: 6px;
+    background-color: #fff;
+    border: 1px solid #ccc;
+    border-radius: 8px;
+    padding: 10px 15px;
+    width: 320px;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+    font-size: 14px;
+    color: #333;
+    z-index: 10;
+  }
+  .guide-item:hover .tooltip {
+    display: block;
+  }
+  .tooltip p {
+    margin: 4px 0;
+  }
+
+  #profilePage {
+    display: none;
+    width: 100%;
+    max-width: 450px;
+    background-color: #f9f9f9;
+    box-sizing: border-box;
+    padding: 20px;
+    height: 100vh;
+    overflow-y: auto;
+  }
+  #profilePage header {
+    background-color: white;
+    padding: 20px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+  }
+  #profilePage .profile-details {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+  }
+  #profilePage h2 {
+    margin: 0 0 15px 0;
+    color: #007bff;
+  }
+  #profilePage p {
+    margin: 6px 0;
+    font-size: 16px;
+  }
+  #profilePage .profile-photo {
+    border-radius: 50%;
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+  }
+  #actionButtons {
+    margin-top: 10px;
+    display: flex;
+    gap: 10px;
+  }
+  #actionButtons button {
+    flex: 1;
+  }
+
+  #chatContainer {
+    margin-top: 20px;
+    background: white;
+    padding: 15px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    max-height: 300px;
+    display: flex;
+    flex-direction: column;
+  }
+  #chatMessages {
+    flex-grow: 1;
+    overflow-y: auto;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 10px;
+    margin-bottom: 10px;
+    font-size: 14px;
+    background-color: #f9f9f9;
+  }
+  .chat-message {
+    margin: 5px 0;
+  }
+  .chat-message.user {
+    text-align: right;
+    color: #007bff;
+  }
+  #chatInputContainer {
+    display: flex;
+    gap: 10px;
+  }
+  #chatInput {
+    flex-grow: 1;
+    padding: 8px 10px;
+    font-size: 14px;
+  }
+  #sendChatBtn {
+    width: 70px;
+  }
+
+  #bookingSection {
+    background-color: white;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    margin-top: 20px;
+  }
+  #bookingSection h3 {
+    margin: 0 0 15px 0;
+    color: #007bff;
+  }
+  .payment-methods {
+    margin-bottom: 15px;
+  }
+  .payment-methods label {
+    margin-right: 15px;
+    cursor: pointer;
+  }
+  #upiPayment {
+    display: none;
+    margin-top: 15px;
+  }
+  #fareAmount {
+    font-weight: bold;
+    font-size: 16px;
+    margin-bottom: 15px;
+  }
+</style>
+</head>
+<body>
+
+<!-- Login Page -->
+<div id="loginPage">
+  <h2>Login</h2>
+  <div id="error-msg" class="error"></div>
+  <form id="loginForm" onsubmit="return validateLogin()">
+    <label for="username">Username</label>
+    <input type="text" id="username" name="username" placeholder="Enter username" />
+    <label for="password">Password</label>
+    <input type="password" id="password" name="password" placeholder="Enter password" />
+    <button type="submit">Login</button>
+  </form>
+</div>
+
+<!-- TravelUs Page -->
+<div id="travelPage">
+  <header>
+    <div class="logo-container">
+      <img src=".vscode\code for travel us\travel_us-removebg-preview.png"alt="TravelUs Logo" class="logo" />
+    </div>
+    <h1 class="site-name">TravelUs</h1>
+  </header>
+
+  <main>
+    <form id="travelForm" onsubmit="return submitForm()">
+      <div class="form-group">
+        <label for="fromAddress">From</label>
+        <input type="text" id="fromAddress" name="fromAddress" placeholder="Enter from address" required />
+      </div>
+      <div class="form-group">
+        <label for="toAddress">To</label>
+        <input type="text" id="toAddress" name="toAddress" placeholder="Enter destination address" required />
+      </div>
+      <div class="form-group">
+        <label for="journeyDate">Date of Journey</label>
+        <input type="date" id="journeyDate" name="journeyDate" required />
+      </div>
+      <button type="submit">Search Local Guides</button>
+    </form>
+  </main>
+</div>
+
+<!-- Guides List Page -->
+<div id="guidesPage">
+  <header>
+    <h2>These are the local guides available in the entered destinations.</h2>
+  </header>
+  <div class="guide-list" id="guideList">
+    <!-- Guide items inserted dynamically -->
+  </div>
+</div>
+
+<!-- Profile Page -->
+<div id="profilePage">
+  <header>
+    <div>
+      <h2 id="profileName">Name</h2>
+      <p id="profileAge"></p>
+      <p id="profilePhone"></p>
+      <p id="profileEmail"></p>
+      <p id="profileFare"></p>
+    </div>
+    <img id="profilePhoto" src="" alt="Profile Photo" class="profile-photo" />
+  </header>
+
+  <div id="actionButtons">
+    <button id="chatBtn">Chat with Guide</button>
+    <button id="callBtn">Call Guide</button>
+  </div>
+
+  <div id="chatContainer" style="display:none;">
+    <div id="chatMessages"></div>
+    <div id="chatInputContainer">
+      <input type="text" id="chatInput" placeholder="Type your message..." />
+      <button id="sendChatBtn">Send</button>
+    </div>
+  </div>
+
+  <div id="bookingSection">
+    <h3>Book Guide</h3>
+    <div class="payment-methods">
+      <label><input type="radio" name="paymentMethod" value="upi" /> UPI App</label>
+      <label><input type="radio" name="paymentMethod" value="cash" /> Cash</label>
+    </div>
+    <div id="upiPayment">
+      <label for="upiNumber">Enter PhonePe/U.PI number:</label>
+      <input type="tel" id="upiNumber" placeholder="Enter UPI number" />
+    </div>
+    <div id="fareAmount"></div>
+    <button id="payBtn" style="display:none;">Pay</button>
+  </div>
+</div>
+
+<script>
+  const guides = [
+    {
+      number: 1,
+      name: "Ramesh",
+      rating: 4.4,
+      languages: "Hindi, English, Telugu",
+      places: "Jayanagar, Church Street, Hoodi, Whitefield, Mysore Palace",
+      age: 38,
+      fare: 2000,
+      photoSeed: 1010,
+    },
+    {
+      number: 2,
+      name: "Suresh",
+      rating: 3.8,
+      languages: "Kannada",
+      places: "Koramangala, ISKCON, Bhanashankari",
+      age: 34,
+      fare: 3500,
+      photoSeed: 1020,
+    },
+    {
+      number: 3,
+      name: "Padma",
+      rating: 4.9,
+      languages: "English, Telugu, Tamil",
+      places: "Whole Bangalore city",
+      age: 25,
+      fare: 4000,
+      photoSeed: 1030,
+    }
+  ];
+
+  function randomPhone() {
+    return '9' + Math.floor(100000000 + Math.random() * 900000000);
+  }
+
+  function randomEmail(name) {
+    const domains = ['example.com', 'mail.com', 'test.org', 'domain.net'];
+    let domain = domains[Math.floor(Math.random() * domains.length)];
+    return name.toLowerCase() + Math.floor(Math.random()*1000) + '@' + domain;
+  }
+
+  function validateLogin() {
+    const username = document.getElementById("username").value.trim();
+    const password = document.getElementById("password").value.trim();
+    const errorMsg = document.getElementById("error-msg");
+    errorMsg.style.display = "none";
+    errorMsg.textContent = "";
+
+    if (username === "") {
+      errorMsg.textContent = "Username cannot be empty.";
+      errorMsg.style.display = "block";
+      return false;
+    }
+    if (password === "") {
+      errorMsg.textContent = "Password cannot be empty.";
+      errorMsg.style.display = "block";
+      return false;
+    }
+    alert("Login successful!\nUsername: " + username);
+
+    document.getElementById("loginPage").style.display = "none";
+    document.getElementById("travelPage").style.display = "flex";
+
+    return false;
+  }
+
+  function submitForm() {
+    const from = document.getElementById("fromAddress").value.trim();
+    const to = document.getElementById("toAddress").value.trim();
+    const date = document.getElementById("journeyDate").value;
+
+    if (!from || !to || !date) {
+      alert("Please fill in all fields.");
+      return false;
+    }
+
+    document.getElementById("travelPage").style.display = "none";
+    document.getElementById("guidesPage").style.display = "flex";
+
+    const guideListDiv = document.getElementById("guideList");
+    guideListDiv.innerHTML = "";
+
+    guides.forEach(guide => {
+      const guideItem = document.createElement("div");
+      guideItem.className = "guide-item";
+      guideItem.tabIndex = 0;
+
+      const guideName = document.createElement("div");
+      guideName.className = "guide-name";
+      guideName.textContent = `${guide.number}. ${guide.name}`;
+
+      const tooltip = document.createElement("div");
+      tooltip.className = "tooltip";
+      tooltip.innerHTML = `<p><strong>Languages:</strong> ${guide.languages}</p>
+                          <p><strong>Familiar Places:</strong> ${guide.places}</p>`;
+      guideName.appendChild(tooltip);
+
+      const guideRating = document.createElement("div");
+      guideRating.className = "guide-rating";
+      guideRating.textContent = `${guide.rating} / 5`;
+
+      guideItem.appendChild(guideName);
+      guideItem.appendChild(guideRating);
+
+      guideItem.addEventListener('click', () => {
+        showProfile(guide);
+      });
+
+      guideListDiv.appendChild(guideItem);
+    });
+
+    return false;
+  }
+
+  let currentGuide = null;
+
+  function showProfile(guide) {
+    currentGuide = guide;
+    document.getElementById("guidesPage").style.display = "none";
+    const profilePage = document.getElementById("profilePage");
+    profilePage.style.display = "block";
+
+    document.getElementById("profileName").textContent = guide.name;
+    document.getElementById("profileAge").textContent = `Age: ${guide.age}`;
+    document.getElementById("profilePhone").textContent = `Phone: ${randomPhone()}`;
+    document.getElementById("profileEmail").textContent = `Email: ${randomEmail(guide.name)}`;
+    document.getElementById("profileFare").textContent = `Fare: ₹${guide.fare} per hour`;
+
+    document.getElementById("profilePhoto").src = `https://picsum.photos/seed/${guide.photoSeed}/150/150`;
+    document.getElementById("profilePhoto").alt = `${guide.name} Profile Photo`;
+
+    // Reset booking section
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(i => i.checked = false);
+    document.getElementById("upiPayment").style.display = "none";
+    document.getElementById("fareAmount").textContent = "";
+    document.getElementById("payBtn").style.display = "none";
+
+    // Hide chat container initially
+    document.getElementById("chatContainer").style.display = "none";
+    document.getElementById("chatMessages").innerHTML = "";
+    document.getElementById("chatInput").value = "";
+
+    // Payment method change handler
+    document.querySelectorAll('input[name="paymentMethod"]').forEach(radio => {
+      radio.onchange = () => {
+        const upiSection = document.getElementById("upiPayment");
+        const fareAmount = document.getElementById("fareAmount");
+        const payBtn = document.getElementById("payBtn");
+
+        if (radio.value === 'upi' && radio.checked) {
+          upiSection.style.display = "block";
+          fareAmount.textContent = `Amount to pay: ₹${guide.fare}`;
+          payBtn.style.display = "block";
+          payBtn.disabled = true;
+        } else if (radio.value === 'cash' && radio.checked) {
+          upiSection.style.display = "none";
+          fareAmount.textContent = `Please pay ₹${guide.fare} in cash when you meet the guide.`;
+          payBtn.style.display = "none";
+        }
+      }
+    });
+
+    // Enable pay button only if UPI number valid (6+)
+    const upiInput = document.getElementById("upiNumber");
+    const payBtn = document.getElementById("payBtn");
+    upiInput.value = "";
+    upiInput.oninput = () => {
+      payBtn.disabled = !(upiInput.value.trim().length >= 6);
+    };
+
+    payBtn.onclick = () => {
+      alert(`Payment of ₹${guide.fare} via UPI successful!\nThank you for booking with ${guide.name}.`);
+    };
+  }
+
+  // Chat and Call buttons
+  const chatBtn = document.getElementById("chatBtn");
+  const callBtn = document.getElementById("callBtn");
+  const chatContainer = document.getElementById("chatContainer");
+  const chatMessages = document.getElementById("chatMessages");
+  const chatInput = document.getElementById("chatInput");
+  const sendChatBtn = document.getElementById("sendChatBtn");
+
+  chatBtn.addEventListener('click', () => {
+    if (chatContainer.style.display === "none") {
+      chatContainer.style.display = "flex";
+      chatInput.focus();
+      appendMessage(`Chat started with ${currentGuide.name}.`, 'system');
+    } else {
+      chatContainer.style.display = "none";
+    }
+  });
+
+  callBtn.addEventListener('click', () => {
+    alert(`Calling ${currentGuide.name} at phone number:\n${document.getElementById("profilePhone").textContent.replace('Phone: ', '')}`);
+  });
+
+  function appendMessage(message, sender) {
+    const msgDiv = document.createElement('div');
+    msgDiv.className = 'chat-message ' + (sender === 'user' ? 'user' : 'system');
+    msgDiv.textContent = message;
+    chatMessages.appendChild(msgDiv);
+    chatMessages.scrollTop = chatMessages.scrollHeight;
+  }
+
+  sendChatBtn.addEventListener('click', () => {
+    const msg = chatInput.value.trim();
+    if (msg.length === 0) return;
+    appendMessage(msg, 'user');
+    chatInput.value = '';
+    // Simulate guide reply with delay
+    setTimeout(() => {
+      appendMessage(`${currentGuide.name} says: Thanks for your message! I'll get back to you soon.`, 'system');
+    }, 1000);
+  });
+
+  chatInput.addEventListener('keypress', e => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      sendChatBtn.click();
+    }
+  });
+
+</script>
+
+</body>
+</html>

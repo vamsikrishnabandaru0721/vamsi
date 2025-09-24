@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>TravelUs Home</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f9f9f9;
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+  }
+  header {
+    display: flex;
+    align-items: center;
+    padding: 10px 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    position: relative;
+  }
+  .logo {
+    height: 40px;
+    width: 40px;
+    object-fit: contain;
+  }
+  .logo-container {
+    position: absolute;
+    left: 20px;
+    top: 10px;
+  }
+  .site-name {
+    margin: 0 auto;
+    font-size: 24px;
+    font-weight: bold;
+    color: #007bff;
+  }
+  main {
+    flex-grow: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  form {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+  }
+  .form-group {
+    margin-bottom: 20px;
+  }
+  label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #333;
+  }
+  input[type="text"], input[type="date"] {
+    width: 100%;
+    padding: 10px 12px;
+    font-size: 16px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    box-sizing: border-box;
+    transition: border-color 0.3s;
+  }
+  input[type="text"]:focus, input[type="date"]:focus {
+    border-color: #007bff;
+    outline: none;
+  }
+  button {
+    width: 100%;
+    padding: 12px;
+    background-color: #007bff;
+    border: none;
+    border-radius: 6px;
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  button:hover {
+    background-color: #0056b3;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo-container">
+    <img src="logo_url_here" alt="TravelUs Logo" class="logo" />
+  </div>
+  <h1 class="site-name">TravelUs</h1>
+</header>
+
+<main>
+  <form id="travelForm" onsubmit="return submitForm()">
+    <div class="form-group">
+      <label for="fromAddress">From</label>
+      <input type="text" id="fromAddress" name="fromAddress" placeholder="Enter from address" required />
+    </div>
+    <div class="form-group">
+      <label for="toAddress">To</label>
+      <input type="text" id="toAddress" name="toAddress" placeholder="Enter destination address" required />
+    </div>
+    <div class="form-group">
+      <label for="journeyDate">Date of Journey</label>
+      <input type="date" id="journeyDate" name="journeyDate" required />
+    </div>
+    <button type="submit">Search Local Guides</button>
+  </form>
+</main>
+
+<script>
+  function submitForm() {
+    const from = document.getElementById("fromAddress").value.trim();
+    const to = document.getElementById("toAddress").value.trim();
+    const date = document.getElementById("journeyDate").value;
+
+    if (!from || !to || !date) {
+      alert("Please fill in all fields.");
+      return false;
+    }
+    alert(`Searching local guides from ${from} to ${to} on ${date}`);
+    return false; // prevent actual form submission for demo
+  }
+</script>
+
+</body>
+</html>
